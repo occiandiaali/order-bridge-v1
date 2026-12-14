@@ -1,0 +1,56 @@
+<table>
+  <thead>
+    <tr>
+      <th>Ref</th>
+      <th>Channel</th>
+      <th>Customer &amp; Item</th>
+      <th>Total (NGN)</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (!orders || orders.length === 0) { %>
+      <tr><td colspan="6">No orders yet. Create one on the left.</td></tr>
+    <% } %>
+    <% orders.forEach((order) => { %>
+      <tr>
+        <td><code><%= order.reference %></code></td>
+        <td><%= order.channel %></td>
+        <td>
+          <strong><%= order.customerName %></strong><br />
+          <span><%= order.itemTitle %> (<%= order.deliveryZone %>)</span>
+        </td>
+        <td>₦<%= Number(order.amountNgn + order.deliveryFeeNgn).toLocaleString("en-NG") %></td>
+        <td>
+          <code><%= order.status %></code>
+          <% if (order.trackingCode) { %>
+            <br /><small><%= order.courierName %> · <%= order.trackingCode %></small>
+          <% } %>
+        </td>
+        <td>
+          <% if (order.status === "PAID") { %>
+            <button
+              type="button"
+              class="secondary"
+              hx-post="/api/orders/<%= order.reference %>/advance-delivery"
+              hx-target="#orders-container"
+              hx-swap="innerHTML"
+              hx-disabled-elt="this"
+            >Assign Rider</button>
+          <% } else if (order.status === "DISPATCH_ASSIGNED") { %>
+            <button
+              type="button"
+              hx-post="/api/orders/<%= order.reference %>/advance-delivery"
+              hx-target="#orders-container"
+              hx-swap="innerHTML"
+              hx-disabled-elt="this"
+            >Mark Delivered</button>
+          <% } else { %>
+            <span>—</span>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

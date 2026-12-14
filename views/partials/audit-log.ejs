@@ -1,0 +1,23 @@
+<table>
+  <thead>
+    <tr>
+      <th>Event ID</th>
+      <th>Type</th>
+      <th>Order Ref</th>
+      <th>Outcome</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (!events || events.length === 0) { %>
+      <tr><td colspan="4">No webhook events received yet.</td></tr>
+    <% } %>
+    <% events.forEach((ev) => { %>
+      <tr>
+        <td><code><%= ev.eventId %></code></td>
+        <td><code><%= ev.source %> · <%= ev.eventType %></code></td>
+        <td><code><%= ev.orderReference %></code></td>
+        <td><code><%= ev.outcome %></code></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
